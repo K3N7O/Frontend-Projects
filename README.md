@@ -26,6 +26,8 @@ This repo is where I will put all of my contributions for Frontend projects.
 
 [Roadmap.sh](https://roadmap.sh/projects/flash-cards)
 
-# Advanced Level
-
 Soon..
+
+# Intermediate Level
+
+# Advanced Level
