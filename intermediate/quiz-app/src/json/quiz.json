@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "question": "Which of these is botanically a fruit?",
+    "options": ["Carrot", "Spinach", "Tomato", "Celery"],
+    "answer": 2,
+    "explanation": "A tomato grows from a flower's ovary and contains seeds, so it's a fruit."
+  },
+  {
+    "id": 2,
+    "question": "Which of these is the root of a plant?",
+    "options": ["Carrot", "Cucumber", "Pumpkin", "Avocado"],
+    "answer": 0,
+    "explanation": "A carrot is a root. The other three grow from flowers and contain seeds, so they're fruits."
+  },
+  {
+    "id": 3,
+    "question": "Which of these is NOT a botanical fruit?",
+    "options": ["Bell pepper", "Cucumber", "Pumpkin", "Broccoli"],
+    "answer": 3,
+    "explanation": "Broccoli is made of flower buds and stalks. The others hold seeds, so they're fruits."
+  },
+  {
+    "id": 4,
+    "question": "Which part of the plant is spinach?",
+    "options": ["Root", "Leaf", "Seed", "Stem"],
+    "answer": 1,
+    "explanation": "We eat the leaves of the spinach plant."
+  },
+  {
+    "id": 5,
+    "question": "Which of these is a tuber (an underground storage stem)?",
+    "options": ["Avocado", "Zucchini", "Potato", "Eggplant"],
+    "answer": 2,
+    "explanation": "A potato is a tuber. The other three are fruits."
+  },
+  {
+    "id": 6,
+    "question": "What makes something a botanical fruit?",
+    "options": [
+      "It tastes sweet",
+      "It grows from a flower's ovary and contains seeds",
+      "It grows underground",
+      "It is eaten for dessert"
+    ],
+    "answer": 1,
+    "explanation": "Taste doesn't matter. Botanists define a fruit by how it develops from the flower."
+  },
+  {
+    "id": 7,
+    "question": "Which of these is eaten as a cluster of flower buds?",
+    "options": ["Celery", "Potato", "Carrot", "Broccoli"],
+    "answer": 3,
+    "explanation": "The part of broccoli we eat is its tightly packed flower buds."
+  },
+  {
+    "id": 8,
+    "question": "Which of these is technically a berry?",
+    "options": ["Strawberry", "Raspberry", "Banana", "Blackberry"],
+    "answer": 2,
+    "explanation": "A banana fits the botanical definition of a berry. Strawberries, raspberries, and blackberries don't."
+  },
+  {
+    "id": 9,
+    "question": "Which part of the celery plant do we usually eat?",
+    "options": ["Root", "Seed", "Leaf stalk", "Fruit"],
+    "answer": 2,
+    "explanation": "The crunchy part of celery is the leaf stalk."
+  },
+  {
+    "id": 10,
+    "question": "Which of these is botanically a fruit but is often treated as a vegetable?",
+    "options": ["Lettuce", "Eggplant", "Onion", "Radish"],
+    "answer": 1,
+    "explanation": "Eggplants grow from flowers and hold seeds, so they're fruits, though they're cooked like vegetables."
+  }
+]
