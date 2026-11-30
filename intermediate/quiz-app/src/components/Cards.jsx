@@ -5,10 +5,13 @@ export default function Cards({
   handleClick,
   isCorrect,
   setCorrect,
+  setScore,
 }) {
   function checkAnswer(index) {
     const answer = question.data[question.id - 1].answer;
-    setCorrect(index === answer);
+    const correct = index === answer;
+    setCorrect(correct);
+    correct ? setScore((prev) => prev + 1) : setScore((prev) => prev);
   }
   return (
     <div className="">
@@ -24,12 +27,10 @@ export default function Cards({
         </button>
       ))}
 
-      {isCorrect && (
-        <div>
-          <p>{question.data[question.id - 1].explanation}</p>
-          <button onClick={handleClick}>Next</button>
-        </div>
-      )}
+      <div>
+        {isCorrect && <p>{question.data[question.id - 1].explanation}</p>}
+        <button onClick={handleClick}>Next</button>
+      </div>
     </div>
   );
 }

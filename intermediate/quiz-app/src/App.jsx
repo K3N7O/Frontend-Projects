@@ -6,11 +6,12 @@ import data from "./json/quiz.json";
 
 function App() {
   const [current, setCurrent] = useState(0);
-  const [score, setScore] = useState(false);
+  const [score, setScore] = useState(0);
   const [isCorrect, setCorrect] = useState(false);
 
   function handleProceed() {
     setCurrent((prev) => (prev + 1) % data.length);
+    console.log(score);
     setCorrect(false);
   }
 
@@ -22,6 +23,7 @@ function App() {
         handleClick={handleProceed}
         isCorrect={isCorrect}
         setCorrect={setCorrect}
+        setScore={setScore}
       ></Cards>
     </>
   );
