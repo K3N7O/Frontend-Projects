@@ -3,15 +3,16 @@ import { useState } from "react";
 export default function Cards({
   question,
   handleClick,
-  isCorrect,
-  setCorrect,
+  answer,
   setScore,
+  correct,
+  current,
 }) {
   function checkAnswer(index) {
-    const answer = question.data[question.id - 1].answer;
-    const correct = index === answer;
-    setCorrect(correct);
-    correct ? setScore((prev) => prev + 1) : setScore((prev) => prev);
+    const rightAnswer = question.data[question.id - 1].answer;
+    const right = index === rightAnswer;
+    answer.handleAnswered(true);
+    right && setScore((prev) => prev + 1) & correct.setCorrect(true);
   }
   return (
     <div className="">
@@ -22,15 +23,34 @@ export default function Cards({
       <h3>{question.data[question.id - 1].question}</h3>
 
       {question.data[question.id - 1].options.map((option, index) => (
-        <button key={index} onClick={() => checkAnswer(index)}>
+        <button
+          key={index}
+          onClick={() => checkAnswer(index)}
+          disabled={answer.hasAnswered}
+        >
           {option}
         </button>
       ))}
 
-      <div>
-        {isCorrect && <p>{question.data[question.id - 1].explanation}</p>}
-        <button onClick={handleClick}>Next</button>
-      </div>
+      {answer.hasAnswered &&
+        (correct.isCorrect ? (
+          <div>
+            <h4>Correct!</h4>
+            <p>{question.data[question.id - 1].explanation}</p>
+          </div>
+        ) : (
+          <h4>Wrong Answer!</h4>
+        ))}
+
+      {answer.hasAnswered &&
+        (current === question.data.length - 1 ? (
+          <div>
+            <h1>End</h1>
+            <button onClick={handleClick}>Start Over</button>
+          </div>
+        ) : (
+          <button onClick={handleClick}>Next</button>
+        ))}
     </div>
   );
 }
