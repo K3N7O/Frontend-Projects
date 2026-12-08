@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect } from "react";
 
 export default function Cards({
   question,
@@ -7,21 +7,51 @@ export default function Cards({
   setScore,
   correct,
   current,
+  timeTick,
 }) {
+  useEffect(() => {
+    if (!answer.hasAnswered) {
+      const timer = setInterval(() => {
+        timeTick.setTime((prev) => Math.max(prev - 1, 0));
+      }, 1000);
+
+      return () => {
+        clearInterval(timer);
+      };
+    }
+  }, [answer.hasAnswered, current]);
+
+  useEffect(() => {
+    if (timeTick.time === 0) {
+      setScore((prev) => Math.max(prev - 1, 0));
+      answer.handleAnswered(true);
+      setTimeout(handleClick, 1550);
+    }
+  }, [timeTick.time]);
+
   function checkAnswer(index) {
     const rightAnswer = question.data[question.id - 1].answer;
     const right = index === rightAnswer;
     answer.handleAnswered(true);
-    right && setScore((prev) => prev + 1) & correct.setCorrect(true);
+    if (right) {
+      setScore((prev) => Math.max(prev, 0) + 1);
+      correct.setCorrect(true);
+    }
+  }
+
+  let message;
+  if (timeTick.time === 0) {
+    message = "Timed out";
+  } else {
+    message = "Wrong answer";
   }
   return (
     <div className="">
+      <h1>{timeTick.time}</h1>
       <h2>
         Question {question.id} of {question.data.length}
       </h2>
-
       <h3>{question.data[question.id - 1].question}</h3>
-
       {question.data[question.id - 1].options.map((option, index) => (
         <button
           key={index}
@@ -31,7 +61,6 @@ export default function Cards({
           {option}
         </button>
       ))}
-
       {answer.hasAnswered &&
         (correct.isCorrect ? (
           <div>
@@ -39,7 +68,7 @@ export default function Cards({
             <p>{question.data[question.id - 1].explanation}</p>
           </div>
         ) : (
-          <h4>Wrong Answer!</h4>
+          <h4>{message}</h4>
         ))}
 
       {answer.hasAnswered &&

@@ -1,4 +1,4 @@
-import { use, useState } from "react";
+import { use, useState, useEffect } from "react";
 import Menu from "./components/Menu.jsx";
 import Cards from "./components/Cards.jsx";
 import Result from "./components/Result.jsx";
@@ -10,12 +10,13 @@ function App() {
   const [score, setScore] = useState(0);
   const [hasAnswered, handleAnswered] = useState(false);
   const [isCorrect, setCorrect] = useState(false);
+  const [time, setTime] = useState(5);
 
   function handleProceed() {
     setCurrent((prev) => (prev + 1) % data.length);
     handleAnswered(false);
     setCorrect(false);
-
+    setTime(5);
     if (current === data.length - 1) {
       setScore(0);
     }
@@ -31,6 +32,7 @@ function App() {
         setScore={setScore}
         correct={{ isCorrect, setCorrect }}
         current={current}
+        timeTick={{ time, setTime }}
       ></Cards>
       <Result score={score}></Result>
     </>
