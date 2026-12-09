@@ -10,13 +10,13 @@ function App() {
   const [score, setScore] = useState(0);
   const [hasAnswered, handleAnswered] = useState(false);
   const [isCorrect, setCorrect] = useState(false);
-  const [time, setTime] = useState(5);
-
+  const limit = 60;
+  const [time, setTime] = useState(limit);
   function handleProceed() {
     setCurrent((prev) => (prev + 1) % data.length);
     handleAnswered(false);
     setCorrect(false);
-    setTime(5);
+    setTime(limit);
     if (current === data.length - 1) {
       setScore(0);
     }

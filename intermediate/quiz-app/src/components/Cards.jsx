@@ -13,7 +13,7 @@ export default function Cards({
     if (!answer.hasAnswered) {
       const timer = setInterval(() => {
         timeTick.setTime((prev) => Math.max(prev - 1, 0));
-      }, 1000);
+      }, 50);
 
       return () => {
         clearInterval(timer);
@@ -25,9 +25,20 @@ export default function Cards({
     if (timeTick.time === 0) {
       setScore((prev) => Math.max(prev - 1, 0));
       answer.handleAnswered(true);
-      setTimeout(handleClick, 1550);
+
+      if (current === question.data.length - 1){
+        return
+      }
+      const timeOut = setTimeout(handleClick, 1750);
+
+      return () => {
+        clearTimeout(timeOut)
+      };
     }
   }, [timeTick.time]);
+
+  const minutes = Math.floor(timeTick.time / 60);
+  const seconds = timeTick.time % 60
 
   function checkAnswer(index) {
     const rightAnswer = question.data[question.id - 1].answer;
@@ -47,7 +58,7 @@ export default function Cards({
   }
   return (
     <div className="">
-      <h1>{timeTick.time}</h1>
+      <h1>{minutes}:{String(seconds).padStart(2, "0")}</h1>
       <h2>
         Question {question.id} of {question.data.length}
       </h2>
