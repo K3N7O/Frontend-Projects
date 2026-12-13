@@ -13,7 +13,7 @@ export default function Cards({
     if (!answer.hasAnswered) {
       const timer = setInterval(() => {
         timeTick.setTime((prev) => Math.max(prev - 1, 0));
-      }, 50);
+      }, 1000);
 
       return () => {
         clearInterval(timer);
@@ -26,19 +26,19 @@ export default function Cards({
       setScore((prev) => Math.max(prev - 1, 0));
       answer.handleAnswered(true);
 
-      if (current === question.data.length - 1){
-        return
+      if (current === question.data.length - 1) {
+        return;
       }
       const timeOut = setTimeout(handleClick, 1750);
 
       return () => {
-        clearTimeout(timeOut)
+        clearTimeout(timeOut);
       };
     }
   }, [timeTick.time]);
 
   const minutes = Math.floor(timeTick.time / 60);
-  const seconds = timeTick.time % 60
+  const seconds = timeTick.time % 60;
 
   function checkAnswer(index) {
     const rightAnswer = question.data[question.id - 1].answer;
@@ -54,11 +54,13 @@ export default function Cards({
   if (timeTick.time === 0) {
     message = "Timed out";
   } else {
-    message = "Wrong answer";
+    message = "Wrong answer...";
   }
   return (
     <div className="">
-      <h1>{minutes}:{String(seconds).padStart(2, "0")}</h1>
+      <h1>
+        {minutes}:{String(seconds).padStart(2, "0")}
+      </h1>
       <h2>
         Question {question.id} of {question.data.length}
       </h2>
@@ -79,14 +81,13 @@ export default function Cards({
             <p>{question.data[question.id - 1].explanation}</p>
           </div>
         ) : (
-          <h4>{message}</h4>
+          <p>{message}</p>
         ))}
 
       {answer.hasAnswered &&
         (current === question.data.length - 1 ? (
           <div>
-            <h1>End</h1>
-            <button onClick={handleClick}>Start Over</button>
+            <h1>Quiz Finished</h1>
           </div>
         ) : (
           <button onClick={handleClick}>Next</button>

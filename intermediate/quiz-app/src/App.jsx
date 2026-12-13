@@ -6,35 +6,64 @@ import "./App.css";
 import data from "./json/quiz.json";
 
 function App() {
+  // States and values for handling scores and answers
   const [current, setCurrent] = useState(0);
   const [score, setScore] = useState(0);
   const [hasAnswered, handleAnswered] = useState(false);
   const [isCorrect, setCorrect] = useState(false);
+
+  //  -- For Display and Menu
+  const [display, setDisplay] = useState(false);
+  const [menu, returnMenu] = useState(false);
+
+  // Time values
   const limit = 60;
   const [time, setTime] = useState(limit);
+
+  // Handle function to move on the next question...
   function handleProceed() {
     setCurrent((prev) => (prev + 1) % data.length);
     handleAnswered(false);
     setCorrect(false);
     setTime(limit);
+
+    // Simple statement for restarting the quiz
     if (current === data.length - 1) {
       setScore(0);
     }
   }
 
+  function handleDisplay() {
+    setDisplay((prev) => !prev);
+  }
+  function handleQuiz() {
+    setDisplay((prev) => !prev);
+    handleProceed();
+  }
+
   return (
     <>
-      <Menu></Menu>
-      <Cards
-        question={{ data, id: data[current].id }}
-        handleClick={handleProceed}
-        answer={{ hasAnswered, handleAnswered }}
-        setScore={setScore}
-        correct={{ isCorrect, setCorrect }}
-        current={current}
-        timeTick={{ time, setTime }}
-      ></Cards>
-      <Result score={score}></Result>
+      {!display && <Menu handleStart={handleDisplay}></Menu>}
+
+      {display && (
+        <Cards
+          question={{ data, id: data[current].id }}
+          handleClick={handleProceed}
+          answer={{ hasAnswered, handleAnswered }}
+          setScore={setScore}
+          correct={{ isCorrect, setCorrect }}
+          current={current}
+          timeTick={{ time, setTime }}
+        ></Cards>
+      )}
+
+      {current === data.length - 1 && hasAnswered && (
+        <Result
+          score={score}
+          handleClick={handleProceed}
+          back={handleQuiz}
+        ></Result>
+      )}
     </>
   );
 }
