@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+
 export default function Cards({
   question,
   handleClick,
@@ -57,7 +58,7 @@ export default function Cards({
     message = "Wrong answer...";
   }
   return (
-    <div className="">
+    <div className="card-container">
       <h1>
         {minutes}:{String(seconds).padStart(2, "0")}
       </h1>
@@ -65,6 +66,7 @@ export default function Cards({
         Question {question.id} of {question.data.length}
       </h2>
       <h3>{question.data[question.id - 1].question}</h3>
+      <div className="">
       {question.data[question.id - 1].options.map((option, index) => (
         <button
           key={index}
@@ -74,6 +76,7 @@ export default function Cards({
           {option}
         </button>
       ))}
+      </div>     
       {answer.hasAnswered &&
         (correct.isCorrect ? (
           <div>
