@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 
-
 export default function Cards({
   question,
   handleClick,
@@ -59,42 +58,48 @@ export default function Cards({
   }
   return (
     <div className="card-container">
-      <h1>
+      <h2 id="timer">
         {minutes}:{String(seconds).padStart(2, "0")}
-      </h1>
-      <h2>
-        Question {question.id} of {question.data.length}
       </h2>
-      <h3>{question.data[question.id - 1].question}</h3>
-      <div className="">
-      {question.data[question.id - 1].options.map((option, index) => (
-        <button
-          key={index}
-          onClick={() => checkAnswer(index)}
-          disabled={answer.hasAnswered}
-        >
-          {option}
-        </button>
-      ))}
-      </div>     
-      {answer.hasAnswered &&
-        (correct.isCorrect ? (
-          <div>
-            <h4>Correct!</h4>
-            <p>{question.data[question.id - 1].explanation}</p>
-          </div>
-        ) : (
-          <p>{message}</p>
-        ))}
 
-      {answer.hasAnswered &&
-        (current === question.data.length - 1 ? (
-          <div>
-            <h1>Quiz Finished</h1>
-          </div>
-        ) : (
-          <button onClick={handleClick}>Next</button>
+      <p>
+        Question {question.id} of {question.data.length}
+      </p>
+      <h3>{question.data[question.id - 1].question}</h3>
+      <div className="options">
+        {question.data[question.id - 1].options.map((option, index) => (
+          <button
+            key={index}
+            onClick={() => checkAnswer(index)}
+            disabled={answer.hasAnswered}
+          >
+            {option}
+          </button>
         ))}
+      </div>
+
+      <div>
+        {answer.hasAnswered &&
+          (correct.isCorrect ? (
+            <div className="correct-feedback">
+              <h4>Correct!</h4>
+              <p>{question.data[question.id - 1].explanation}</p>
+            </div>
+          ) : (
+            <h4 className="feedback">{message}</h4>
+          ))}
+      </div>
+
+      <div className="navigation">
+        {answer.hasAnswered &&
+          (current === question.data.length - 1 ? (
+            <div>
+              <h1>Quiz Finished</h1>
+            </div>
+          ) : (
+            <button onClick={handleClick}>Next</button>
+          ))}
+      </div>
     </div>
   );
 }
