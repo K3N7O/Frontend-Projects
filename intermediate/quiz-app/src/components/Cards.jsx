@@ -9,6 +9,9 @@ export default function Cards({
   current,
   timeTick,
 }) {
+
+  const [chosen, setChosen] = useState(null)
+
   useEffect(() => {
     if (!answer.hasAnswered) {
       const timer = setInterval(() => {
@@ -39,9 +42,10 @@ export default function Cards({
 
   const minutes = Math.floor(timeTick.time / 60);
   const seconds = timeTick.time % 60;
-
+  
+  const rightAnswer = question.data[question.id - 1].answer;
+  
   function checkAnswer(index) {
-    const rightAnswer = question.data[question.id - 1].answer;
     const right = index === rightAnswer;
     answer.handleAnswered(true);
     if (right) {
@@ -58,13 +62,14 @@ export default function Cards({
   }
   return (
     <div className="card-container">
-      <h2 id="timer">
-        {minutes}:{String(seconds).padStart(2, "0")}
-      </h2>
-
+    <div className="question-timer">
       <p>
         Question {question.id} of {question.data.length}
       </p>
+      <span>
+        {minutes}:{String(seconds).padStart(2, "0")}
+      </span>
+    </div>
       <h3>{question.data[question.id - 1].question}</h3>
       <div className="options">
         {question.data[question.id - 1].options.map((option, index) => (
@@ -72,6 +77,7 @@ export default function Cards({
             key={index}
             onClick={() => checkAnswer(index)}
             disabled={answer.hasAnswered}
+            className={answer.hasAnswered && (rightAnswer === index ? "correct" : 'wrong')}
           >
             {option}
           </button>

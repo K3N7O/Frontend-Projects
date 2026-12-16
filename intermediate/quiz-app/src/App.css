@@ -73,13 +73,14 @@ body {
   background-color: var(--bg);
   border-radius: 4px;
 }
-.card-container #timer {
-  position: absolute;
-  right: 50%;
-  background-color: var(--bg-light);
-  border-radius: 5px;
-  padding: 10px;
-  transform: translate(50%, -100%);
+.card-container .question-timer {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  gap:5px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 .card-container button {
   border: none;
@@ -87,6 +88,13 @@ body {
   padding: 10px;
   border-radius: 4px;
 }
+button:hover{
+  cursor:pointer;
+}
+.card-container button::after{
+  background-color: darkgray;
+}
+
 .card-container .options {
   margin-block: 1em;
   display: flex;
@@ -97,6 +105,16 @@ body {
 .card-container .options button {
   flex: 1;
   flex-grow: 1;
+}
+.options .correct{
+  background-color: lightgreen;
+;
+}
+.options .wrong{
+  background-color: lightcoral;
+}
+.options button::after{
+  border: solid 2px black;
 }
 .card-container .feedback {
   position: absolute;
