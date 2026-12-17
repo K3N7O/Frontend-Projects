@@ -14,7 +14,7 @@ function App() {
 
   //  -- For Display
   const [display, setDisplay] = useState(false);
-  const [chosen, setChosen] = useState('');
+  const [chosen, setChosen] = useState("");
 
   // Time values
   const limit = 60;
@@ -25,7 +25,7 @@ function App() {
     setCurrent((prev) => (prev + 1) % data.length);
     handleAnswered(false);
     setCorrect(false);
-    setChosen(null)
+    setChosen(null);
     setTime(limit);
 
     // Simple statement for restarting the quiz
@@ -46,6 +46,14 @@ function App() {
     <>
       {!display && <Menu handleStart={handleDisplay}></Menu>}
 
+      {current === data.length - 1 && hasAnswered && (
+        <Result
+          score={score}
+          handleClick={handleProceed}
+          back={handleQuiz}
+        ></Result>
+      )}
+
       {display && (
         <Cards
           question={{ data, id: data[current].id }}
@@ -55,16 +63,8 @@ function App() {
           correct={{ isCorrect, setCorrect }}
           current={current}
           timeTick={{ time, setTime }}
-          choose={{chosen, setChosen}}
+          choose={{ chosen, setChosen }}
         ></Cards>
-      )}
-
-      {current === data.length - 1 && hasAnswered && (
-        <Result
-          score={score}
-          handleClick={handleProceed}
-          back={handleQuiz}
-        ></Result>
       )}
     </>
   );
