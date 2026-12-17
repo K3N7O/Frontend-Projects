@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function Cards({
   question,
@@ -8,9 +8,9 @@ export default function Cards({
   correct,
   current,
   timeTick,
+  choose
 }) {
 
-  const [chosen, setChosen] = useState(null)
 
   useEffect(() => {
     if (!answer.hasAnswered) {
@@ -32,6 +32,7 @@ export default function Cards({
       if (current === question.data.length - 1) {
         return;
       }
+
       const timeOut = setTimeout(handleClick, 1750);
 
       return () => {
@@ -45,8 +46,12 @@ export default function Cards({
   
   const rightAnswer = question.data[question.id - 1].answer;
   
+  // Checking if the answer is correct or not
   function checkAnswer(index) {
     const right = index === rightAnswer;
+    
+    choose.setChosen(index)
+    
     answer.handleAnswered(true);
     if (right) {
       setScore((prev) => Math.max(prev, 0) + 1);
@@ -54,12 +59,25 @@ export default function Cards({
     }
   }
 
+  // Picking an option adds a selector and a indicator which is wrong or correct
+  function getClasses(index){
+    if (!answer.hasAnswered) return '';
+
+    const isPicked = index === choose.chosen
+    const isRight = index === rightAnswer
+
+    return `${isRight ? 'correct' : ''} ${isPicked && !isRight ? 'wrong' : ''} ${isPicked ? 'picked' : ''}`
+  }
+
   let message;
   if (timeTick.time === 0) {
-    message = "Timed out";
-  } else {
+    message = "Timed out!";
+  } else if (correct.isCorrect){
+     message = "Correct!"
+  }else {
     message = "Wrong answer...";
   }
+
   return (
     <div className="card-container">
     <div className="question-timer">
@@ -77,7 +95,7 @@ export default function Cards({
             key={index}
             onClick={() => checkAnswer(index)}
             disabled={answer.hasAnswered}
-            className={answer.hasAnswered && (rightAnswer === index ? "correct" : 'wrong')}
+            className={getClasses(index)}
           >
             {option}
           </button>
@@ -86,14 +104,11 @@ export default function Cards({
 
       <div>
         {answer.hasAnswered &&
-          (correct.isCorrect ? (
             <div className="correct-feedback">
-              <h4>Correct!</h4>
+              <h3 style={{fontStyle: 'italic'}}>{message}</h3>
               <p>{question.data[question.id - 1].explanation}</p>
             </div>
-          ) : (
-            <h4 className="feedback">{message}</h4>
-          ))}
+          }
       </div>
 
       <div className="navigation">
