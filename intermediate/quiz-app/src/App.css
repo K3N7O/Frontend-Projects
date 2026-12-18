@@ -37,12 +37,13 @@ body {
   flex-direction: column;
   justify-content: center;
   background-color: var(--bg);
+  box-sizing: border-box;
   color: var(--text);
-  width: 30vw;
+  width: 100%;
   gap: 5px;
   padding: 24px;
   border-radius: 12px;
-  text-align: left;
+  text-align: center;
   border: var(--border);
   filter: var(--drop-shadow);
 }
@@ -57,8 +58,8 @@ body {
   border: none;
   background-color: var(--bg-light);
   border-radius: 4px;
-  padding: 8px;
-  width: 40%;
+  padding: 10px;
+  width: 50vw;
   align-self: center;
   margin-top: 1em;
   font-weight: 600;
@@ -130,7 +131,6 @@ button:hover {
 .options button:disabled:not(.picked):hover {
   outline: solid 0.5px gray;
 }
-
 .card-container .feedback {
   position: absolute;
   right: 50%;
@@ -192,4 +192,25 @@ button:hover {
   cursor: pointer;
   outline: 2px solid black;
   outline-offset: 2px;
+}
+
+
+@media (min-width: 480px) {
+  .menu{
+    flex-wrap: wrap;
+    max-width: 450px;
+    gap: 10px;
+  }
+
+}
+@media (min-width: 768px) {
+ .menu {
+     max-width: 700px;
+
+ } 
+}
+@media (min-width: 1024px) {
+  .menu{
+    max-width: 1000px;
+  }
 }
